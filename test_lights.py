@@ -14,7 +14,7 @@ class DimReportTest(unittest.TestCase):
         self.assertEqual(report[18:], bytes(16))
 
 
-class SysfsTest(unittest.TestCase):
+class FindControllerTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -35,14 +35,6 @@ class SysfsTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             lights.find_controller(self.root)
 
-    def test_screen_backlight_off_and_on(self):
-        level = self.add("class/backlight/x/brightness", "100")
-        power = self.add("class/backlight/x/bl_power", "0")
-        self.add("class/backlight/x/max_brightness", "100")
-        lights.set_screen(False, self.root)
-        self.assertEqual((level.read_text(), power.read_text()), ("0", "4"))
-        lights.set_screen(True, self.root)
-        self.assertEqual((level.read_text(), power.read_text()), ("100", "0"))
 
 
 if __name__ == "__main__":

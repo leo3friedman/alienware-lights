@@ -1,5 +1,5 @@
 [Unit]
-Description=Turn off laptop lights and screen backlight
+Description=Turn off laptop lights
 
 [Service]
 Type=oneshot

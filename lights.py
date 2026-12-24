@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Turn the Alienware 15 R4's lights and screen backlight off (or on)."""
+"""Turn the Alienware 15 R4's lights off (or on)."""
 
 import fcntl
 import sys
@@ -44,19 +44,10 @@ def set_lights(on):
         sys.exit(f"unexpected controller reply: {reply.hex()}")
 
 
-def set_screen(on, sys_root=SYS):
-    for screen in sys_root.glob("class/backlight/*"):
-        level = (screen / "max_brightness").read_text().strip() if on else "0"
-        (screen / "brightness").write_text(level)
-        (screen / "bl_power").write_text("0" if on else "4")
-
-
 def main():
     if len(sys.argv) != 2 or sys.argv[1] not in ("on", "off"):
         sys.exit("usage: lights.py on|off")
-    on = sys.argv[1] == "on"
-    set_screen(on)
-    set_lights(on)
+    set_lights(sys.argv[1] == "on")
 
 
 if __name__ == "__main__":
