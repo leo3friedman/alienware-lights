@@ -1,0 +1,9 @@
+[Unit]
+Description=Turn off laptop lights
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/lights off
+
+[Install]
+WantedBy=multi-user.target
